@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Fastly crawler ACL synchronization. Yves Jeanrenaud. Licensed under AGPL-3. https://github.com/yjeanrenaud/yj_fastlyCrawlerACL/
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=45m
+Persistent=true
+Unit=fastly-crawler-acl-sync.service
+
+[Install]
+WantedBy=timers.target
