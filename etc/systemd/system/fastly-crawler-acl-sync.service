@@ -1,0 +1,25 @@
+[Unit]
+Description=Synchronize verified search crawler IPs to Fastly ACLs.  Yves Jeanrenaud. Licensed under AGPL-3. https://github.com/yjeanrenaud/yj_fastlyCrawlerACL/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=fastly-acl-sync
+Group=fastly-acl-sync
+EnvironmentFile=/etc/fastly-crawler-acl-sync.env
+ExecStart=/usr/local/lib/fastly-crawler-acl-sync/sync.py
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
