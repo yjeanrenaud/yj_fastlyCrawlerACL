@@ -7,7 +7,7 @@ Because fastly takes money for bot-defense. I excluded regions that are unlikely
 ## How?
 1. create API access token for your account. Grant corresponding privileges
 2. note down your *Fastly API token* and your *Fastly service ID*
-3. create ACLs on your fastly account (free tier is sufficient) by starting a new VCL version. You will need to add at least one entry to safe a new ACL. Please always use **192.0.2.0/24**. It will be deleted afterwards. I decided that I needed the following access control lists:
+3. create ACLs on your fastly account (free tier is sufficient) by starting a new CDN provisioning version. You will need to add at least one entry to create a new ACL. Please always use **192.0.2.0/24**. It will be deleted afterwards. I decided that I needed the following access control lists. **Please** stick to the names (or adapt in them the VCL below):
    - google_common_crawlers
    - google_special_crawlers
    - google_user_triggered_fetchers_1
@@ -16,8 +16,9 @@ Because fastly takes money for bot-defense. I excluded regions that are unlikely
    - google_user_triggered_agents
    - bing_crawlers
    - duckduckgo_crawlers
-  (user triggered is longer than the maximum of 100 entries for ACLs at Fastly, therefore I split it)
-  Now, push that to productive. It needs to be pushed once, but after that, ACLs can be updated without chaning the VCL or the config of your CDN at all.
+     
+  (User triggered is longer than the maximum of 100 entries for ACLs at Fastly, therefore we split it)<br/>
+  Now, push that to productive. It needs to be pushed once, but after that, ACLs can be updated without chaning the VCL or the config of your CDN at all.<br/>
 5. unfortunately, I did not manage to see the IDs of those lists in the dashboard of Fastly, hence I request them via API:
    for this, we need *python3*, *curl*, and *jq*, hence:
 ```
